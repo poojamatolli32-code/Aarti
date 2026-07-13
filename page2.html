@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>It's Your Special Day</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:url("bg.jpg") no-repeat center center/cover;
+    background-color:black;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    overflow:hidden;
+}
+
+/* Floating Hearts */
+.heart{
+    position:absolute;
+    color:#ff4d6d;
+    font-size:28px;
+    animation:float 8s linear infinite;
+}
+
+.heart:nth-child(1){left:10%;animation-delay:0s;}
+.heart:nth-child(2){left:30%;animation-delay:2s;}
+.heart:nth-child(3){left:50%;animation-delay:4s;}
+.heart:nth-child(4){left:70%;animation-delay:1s;}
+.heart:nth-child(5){left:90%;animation-delay:3s;}
+
+@keyframes float{
+    0%{
+        transform:translateY(100vh);
+        opacity:0;
+    }
+    20%{
+        opacity:1;
+    }
+    100%{
+        transform:translateY(-120vh);
+        opacity:0;
+    }
+}
+
+h1{
+    color:white;
+    font-size:70px;
+    font-style:italic;
+    text-shadow:0 0 20px red;
+    margin-bottom:50px;
+}
+
+.big-box{
+    background:red;
+    color:white;
+    padding:35px 50px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 0 25px red;
+}
+
+.big-box p{
+    font-size:32px;
+    margin-bottom:25px;
+    font-weight:bold;
+}
+
+.next-btn{
+    display:inline-block;
+    padding:15px 40px;
+    background:black;
+    color:white;
+    text-decoration:none;
+    border-radius:10px;
+    border:2px solid white;
+    font-size:22px;
+    transition:.3s;
+}
+
+.next-btn:hover{
+    background:white;
+    color:black;
+}
+</style>
+</head>
+
+<body>
+
+<div class="heart">❤️</div>
+<div class="heart">💖</div>
+<div class="heart">💕</div>
+<div class="heart">💗</div>
+<div class="heart">❤️</div>
+
+<h1>✨ It's Your Special Day ✨</h1>
+
+<div class="big-box">
+    <p>Today is all about YOU! ❤️</p>
+
+    <a href="page3.html" class="next-btn">
+        Next ➜
+    </a>
+</div>
+
+<audio id="song" autoplay loop>
+    <source src="song.mp3" type="audio/mp3">
+</audio>
+
+<script>
+const song = document.getElementById("song");
+
+song.addEventListener("loadedmetadata", function () {
+    let savedTime = localStorage.getItem("songTime");
+
+    if (savedTime) {
+        song.currentTime = parseFloat(savedTime);
+    } else {
+        song.currentTime = 41;
+    }
+
+    song.play().catch(() => {});
+});
+
+setInterval(function () {
+    localStorage.setItem("songTime", song.currentTime);
+}, 1000);
+
+window.addEventListener("beforeunload", function () {
+    localStorage.setItem("songTime", song.currentTime);
+});
+</script>
+
+</body>
+</html>

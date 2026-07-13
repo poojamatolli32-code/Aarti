@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thank You</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:url("bg.jpg") no-repeat center center/cover;
+    background-color:black;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    overflow:hidden;
+}
+
+h1{
+    color:white;
+    font-size:70px;
+    font-style:italic;
+    text-shadow:0 0 20px red;
+    margin-bottom:50px;
+}
+
+.big-box{
+    background:red;
+    color:white;
+    padding:35px 50px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 0 25px red;
+    width:80%;
+    max-width:700px;
+}
+
+.big-box p{
+    font-size:28px;
+    line-height:1.8;
+    font-weight:bold;
+}
+
+.end{
+    margin-top:25px;
+    color:yellow;
+    font-size:24px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>❤️❤️</h1>
+
+<div class="big-box">
+    <p>
+        🌹 Thank You for Your Patience 🌹
+        <br><br>
+        Thank uhhh for staying till the very end of this little birthday surprise.
+        I truly hope every page brought a smile to your face and made your special day even more memorable.
+        <br><br>
+        🎉 Happy Birthday Once Again, Sir Jiii! 🎉
+    </p>
+</div>
+
+<div class="end">
+💖 Wishing You Endless Happiness! 💖
+</div>
+<a href="page9.html" class="next-btn"></a>
+
+<audio id="song" autoplay loop>
+    <source src="song.mp3" type="audio/mp3">
+</audio>
+
+<script>
+const song = document.getElementById("song");
+
+song.addEventListener("loadedmetadata", function () {
+    let savedTime = localStorage.getItem("songTime");
+
+    if(savedTime){
+        song.currentTime = parseFloat(savedTime);
+    }else{
+        song.currentTime = 41
+        
+        ;
+    }
+
+    song.play().catch(()=>{});
+});
+
+setInterval(function(){
+    localStorage.setItem("songTime", song.currentTime);
+},1000);
+</script>
+
+</body>
+</html>

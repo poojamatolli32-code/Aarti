@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Login</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:black;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    overflow:hidden;
+}
+
+/* Floating Hearts */
+.heart{
+    position:absolute;
+    color:#ff4d6d;
+    font-size:28px;
+    animation:float 8s linear infinite;
+}
+
+.heart:nth-child(1){left:10%;animation-delay:0s;}
+.heart:nth-child(2){left:30%;animation-delay:2s;}
+.heart:nth-child(3){left:50%;animation-delay:4s;}
+.heart:nth-child(4){left:70%;animation-delay:1s;}
+.heart:nth-child(5){left:90%;animation-delay:3s;}
+
+@keyframes float{
+    0%{
+        transform:translateY(100vh);
+        opacity:0;
+    }
+    20%{
+        opacity:1;
+    }
+    100%{
+        transform:translateY(-120vh);
+        opacity:0;
+    }
+}
+
+/* Login Box */
+.login-box{
+    width:360px;
+    background:red;
+    padding:35px;
+    border-radius:18px;
+    text-align:center;
+    box-shadow:0 0 30px red;
+    z-index:1;
+}
+
+.login-box h1{
+    color:white;
+    font-style:italic;
+    margin-bottom:20px;
+    font-size:35px;
+    text-shadow:0 0 10px white;
+}
+
+.login-box p{
+    color:white;
+    margin-bottom:20px;
+    font-size:18px;
+}
+
+input{
+    width:100%;
+    padding:15px;
+    margin:15px 0;
+    border:none;
+    border-radius:10px;
+    font-size:18px;
+    text-align:center;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    background:black;
+    color:white;
+    border:2px solid white;
+    border-radius:10px;
+    font-size:20px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:white;
+    color:black;
+}
+
+#msg{
+    color:white;
+    margin-top:15px;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="heart">❤️</div>
+<div class="heart">💖</div>
+<div class="heart">💕</div>
+<div class="heart">💗</div>
+<div class="heart">❤️</div>
+
+<div class="login-box">
+    <h1>🎁 Birthday Surprise 🎁</h1>
+
+    <p>Enter the Secret Password</p>
+
+    <input type="password" id="password" placeholder="Password">
+
+    <button onclick="checkPassword()">Login ❤️</button>
+
+    <p id="msg"></p>
+</div>
+
+<audio id="song" autoplay loop>
+    <source src="song.mp3" type="audio/mp3">
+</audio>
+
+<script>
+const song = document.getElementById("song");
+
+// Start song from 45 seconds (change if needed)
+song.addEventListener("loadedmetadata", function () {
+    song.currentTime = 50;
+    song.play().catch(() => {});
+});
+
+function checkPassword(){
+
+    let pass = document.getElementById("password").value;
+
+    if(pass=="142000"){
+        window.location.href="home.html";
+    }
+    else{
+        document.getElementById("msg").innerHTML="❌ Wrong Password!";
+    }
+}
+</script>
+
+</body>
+</html>

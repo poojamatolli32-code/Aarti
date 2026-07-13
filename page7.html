@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Special Message</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    background:url("bg.jpg") no-repeat center center/cover;
+    background-color:black;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    overflow:hidden;
+}
+
+/* Floating Hearts */
+.heart{
+    position:absolute;
+    color:#ff4d6d;
+    font-size:28px;
+    animation:float 8s linear infinite;
+}
+
+.heart:nth-child(1){left:10%;animation-delay:0s;}
+.heart:nth-child(2){left:25%;animation-delay:2s;}
+.heart:nth-child(3){left:45%;animation-delay:4s;}
+.heart:nth-child(4){left:65%;animation-delay:1s;}
+.heart:nth-child(5){left:85%;animation-delay:3s;}
+
+@keyframes float{
+    0%{
+        transform:translateY(100vh);
+        opacity:0;
+    }
+    20%{
+        opacity:1;
+    }
+    100%{
+        transform:translateY(-120vh);
+        opacity:0;
+    }
+}
+
+h1{
+    color:white;
+    font-size:55px;
+    font-style:italic;
+    margin-bottom:30px;
+    text-shadow:0 0 20px red;
+}
+
+.message-box{
+    width:85%;
+    max-width:800px;
+    background:rgba(255,0,0,0.85);
+    padding:30px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 0 25px red;
+}
+
+.message-box p{
+    color:white;
+    font-size:22px;
+    line-height:1.8;
+}
+
+.next-btn{
+    display:inline-block;
+    margin-top:25px;
+    padding:15px 40px;
+    background:black;
+    color:white;
+    text-decoration:none;
+    border-radius:10px;
+    border:2px solid white;
+    font-size:20px;
+    transition:.3s;
+}
+
+.next-btn:hover{
+    background:white;
+    color:black;
+}
+</style>
+</head>
+
+<body>
+
+<div class="heart">❤️</div>
+<div class="heart">💖</div>
+<div class="heart">💕</div>
+<div class="heart">💗</div>
+<div class="heart">❤️</div>
+
+<h1>💖 A Special Message 💖</h1>
+
+<div class="message-box">
+<p>
+Happy Birthday, Sir Jiii! 🎉❤️<br><br>
+
+On your special day, I wish you endless happiness, good health, success, and beautiful memories. May every dream you have come true, and may your smile always brighten everyone's day.
+
+Thank you for being such an amazing person. I hope this little surprise brings a smile to your face.
+
+🎂 Happy Birthday Once Again! 🎂
+</p>
+
+<a href="page8.html" class="next-btn">
+Next ➜
+</a>
+</div>
+
+<audio id="song" autoplay loop>
+<source src="song.mp3" type="audio/mp3">
+</audio>
+
+<script>
+const song=document.getElementById("song");
+
+song.addEventListener("loadedmetadata",function(){
+let savedTime=localStorage.getItem("songTime");
+
+if(savedTime){
+song.currentTime=parseFloat(savedTime);
+}else{
+song.currentTime= 41;
+}
+
+song.play().catch(()=>{});
+});
+
+setInterval(function(){
+localStorage.setItem("songTime",song.currentTime);
+},1000);
+
+window.addEventListener("beforeunload",function(){
+localStorage.setItem("songTime",song.currentTime);
+});
+</script>
+
+</body>
+</html>
